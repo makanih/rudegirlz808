@@ -14,6 +14,7 @@ const CATALOG = {
   "black-patent-miller-sandal":     { name: "Black Patent Miller Sandal",    cents: 9000 },
   "black-rhinestone-slide-sandal":  { name: "Black Rhinestone Slide Sandal", cents: 9000 },
   "brown-ines-slide-sandal":        { name: "Brown Ines Slide Sandal",       cents: 9000 },
+  "black-slide-sandal":             { name: "Black Slide Sandal",            cents: 9000 },
   "leopard-set":                    { name: "Leopard Set",                   cents: 8000 },
   "baby-pink-biker-set":            { name: "Baby Pink Biker Set",           cents: 8000 },
   "peach-set":                      { name: "Peach Set",                     cents: 8000 },
