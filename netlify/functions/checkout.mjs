@@ -22,6 +22,9 @@ const CATALOG = {
   "rose-set":                       { name: "Rose Set",                      cents: 8000 },
   "black-gold-biker-set":           { name: "Black & Gold Biker Set",        cents: 8000 },
   "olive-gold-set":                 { name: "Olive & Gold Set",              cents: 8000 },
+  "white-coach-signature-tote":     { name: "White Coach Signature Tote",    cents: 8500 },
+  "khaki-coach-signature-tote":     { name: "Khaki Coach Signature Tote",    cents: 8500 },
+  "gucci-gg-shoulder-bag":          { name: "Gucci GG Shoulder Bag",         cents: 7500 },
   "coach-signature-tote":           { name: "Coach Signature Tote",          cents: 7500 },
 };
 
