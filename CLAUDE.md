@@ -20,3 +20,8 @@ Owner: Makani. She runs the store from her phone. Keep replies short and plain.
 - "Cheetah Set" on a Stripe link = "Leopard Set" on the site and sheet.
 - "Black sparkly" = "Black Rhinestone" (always say rhinestone).
 - Preorders: $25 deposit, Tory Burch sandals only, tracked in the "TB Inventory" tab.
+
+## Vendor lists (Clothes $15, Bags $20, Shoes $25)
+- Shown in the "Vendors" section of index.html (`VENDORS`), each with its own Stripe payment link (no shipping, not in the bag).
+- After payment, `stripe-webhook.mjs` calls `netlify/lib/vendor-email.mjs`, which emails the buyer from rudegirlz808@gmail.com via Gmail SMTP.
+- Vendor info lives ONLY in Netlify env vars `VENDOR_CLOTHES`, `VENDOR_BAGS`, `VENDOR_SHOES` (repo is public). Gmail app password: `GMAIL_APP_PASSWORD` (Makani sets it herself).

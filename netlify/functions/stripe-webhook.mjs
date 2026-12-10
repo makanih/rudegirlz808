@@ -10,6 +10,7 @@
 //   SHEET_SCRIPT_SECRET    – same secret that's in the Apps Script code
 
 import crypto from "node:crypto";
+import { sendVendorEmail } from "../lib/vendor-email.mjs";
 
 // Site ids -> sheet names (same list as checkout.mjs)
 const NAMES = {
@@ -84,6 +85,10 @@ export default async (req) => {
   const s = event.data.object;
   if (s.payment_status !== "paid") return new Response("not paid yet");
 
+  // Vendor purchases: email the vendor info, log to the sheet, and always say OK
+  // (so Stripe never retries and sends the email twice).
+  const isVendor = await sendVendorEmail(s);
+
   // 1) site cart / site buttons put the items in client_reference_id
   let items = (s.client_reference_id || "").split("__").map(fromRef).filter(Boolean);
   // 2) newer payment links put item + size in metadata
@@ -120,10 +125,10 @@ export default async (req) => {
     });
     const text = await r.text();
     console.log("sheet:", r.status, text.slice(0, 300));
-    if (!r.ok) return new Response("sheet error", { status: 500 }); // Stripe will retry
+    if (!r.ok && !isVendor) return new Response("sheet error", { status: 500 }); // Stripe will retry
   } catch (e) {
     console.error("sheet unreachable", e);
-    return new Response("sheet unreachable", { status: 500 });
+    if (!isVendor) return new Response("sheet unreachable", { status: 500 });
   }
   return new Response("done");
 };
