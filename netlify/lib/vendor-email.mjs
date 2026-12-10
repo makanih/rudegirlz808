@@ -76,7 +76,7 @@ export async function sendVendorEmail(session) {
   const c = session.customer_details || {};
   const to = c.email;
   const info = process.env[v.key];
-  const pass = (process.env.GMAIL_PASSWORD || process.env.GMAIL_APP_PASSWORD || "").replace(/\s+/g, "");
+  const pass = (process.env.GMAIL_PASSKEY || process.env.GMAIL_PASSWORD || process.env.GMAIL_APP_PASSWORD || "").replace(/\s+/g, "");
   if (!to || !info || !pass) {
     console.error("vendor email skipped:", { to: !!to, info: !!info, pass: !!pass });
     return true;
