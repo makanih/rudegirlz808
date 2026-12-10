@@ -7,7 +7,8 @@
 
 import tls from "node:tls";
 
-const FROM = "rudegirlz808@gmail.com";
+const SHOP = "rudegirlz808@gmail.com"; // replies go here
+const fromAddr = () => (process.env.GMAIL_USER || SHOP).trim();
 
 // Stripe payment link id -> which vendor
 export const VENDOR_LINKS = {
@@ -27,6 +28,7 @@ function smtpSend({ user, pass, to, subject, text }) {
     const date = new Date().toUTCString();
     const msg = [
       `From: RudeGirlz808 <${user}>`,
+      `Reply-To: <${SHOP}>`,
       `To: <${to}>`,
       `Subject: =?UTF-8?B?${b64(subject)}?=`,
       `Date: ${date}`,
@@ -97,7 +99,7 @@ Questions? Just reply to this email.
 RudeGirlz808
 @rudegirlz808 on TikTok & Instagram`;
   try {
-    await smtpSend({ user: FROM, pass, to, subject: `Your ${v.label} info 💚`, text });
+    await smtpSend({ user: fromAddr(), pass, to, subject: `Your ${v.label} info 💚`, text });
     console.log("vendor email sent:", v.label, to);
   } catch (e) {
     console.error("vendor email failed:", e.message);
