@@ -251,6 +251,8 @@ a.buy:hover { filter: brightness(1.08); }
 .cat.on { background: var(--black); color: var(--green); }
 .cat:focus-visible { outline: 3px solid var(--black); outline-offset: 2px; }
 .cat small { font-family: var(--font-body); font-weight: 600; font-size: 10px; letter-spacing: 0.06em; opacity: .7; margin-left: 6px; }
+.email-note { grid-column: 1 / -1; margin: 0; padding: 12px 14px; background: var(--black); color: var(--card-ink); border-radius: 10px; font-size: 14px; line-height: 1.4; }
+.email-note b { color: var(--green); }
 .empty-cat { grid-column: 1 / -1; padding: 40px 16px; text-align: center; border: 2px dashed var(--black); font-family: var(--font-display); font-weight: 700; font-size: 16px; }
 .empty-cat span { display: block; margin-top: 6px; font-family: var(--font-body); font-weight: 500; font-size: 14px; color: var(--green-ink); }
 @media (min-width: 720px) {
@@ -443,7 +445,10 @@ function renderGrid(cat) {
   }).join("");
   if (cat === "all" || cat === "Vendors") { html += vendorHtml(); count++; }
   if (!count) html = '<div class="empty-cat">' + esc(CAT_LABEL[cat] || cat) + ' coming soon<span>Follow @rudegirlz808 so you don\'t miss the drop.</span></div>';
-  document.getElementById("grid").innerHTML = html;
+  var note = cat === "Vendors"
+    ? '<p class="email-note">💌 <b>After you buy, you\'ll get an email</b> with your vendor info. Check your spam folder if you don\'t see it.</p>'
+    : '<p class="email-note">💌 <b>After you buy, you\'ll get an email</b> with your receipt and order details. Check your spam folder if you don\'t see it.</p>';
+  document.getElementById("grid").innerHTML = note + html;
 }
 renderGrid("all");
 
