@@ -227,6 +227,11 @@ a.buy:hover { filter: brightness(1.08); }
 .card.tall .photo img { object-fit: cover; object-position: 50% 50%; }
 .sheet-photo.tall { aspect-ratio: 4 / 7; width: min(100%, calc(52vh * 4 / 7)); }
 .sheet-photo.tall img { object-fit: cover; }
+.vendor .photo { aspect-ratio: 4 / 3; }
+.vendor .vbig { font-family: var(--font-display); font-weight: 900; font-size: clamp(22px, 6vw, 34px); color: var(--green); letter-spacing: -0.02em; text-transform: uppercase; text-align: center; line-height: 1; }
+.vendor .vbig span { display: block; margin-top: 6px; font-size: 11px; letter-spacing: 0.16em; color: var(--card-muted); }
+.vendor .vnote { margin: 0; font-size: 12px; line-height: 1.4; color: var(--card-muted); }
+.vendor .buy { padding: 14px 10px; font-size: 14px; }
 .group {
   grid-column: 1 / -1; margin: 14px 0 0; padding-bottom: 8px;
   border-bottom: 2px solid var(--black);
@@ -329,6 +334,7 @@ button.buy:hover { filter: brightness(1.08); }
       <button type="button" class="cat" data-cat="Sandals" aria-pressed="false">Sandals</button>
       <button type="button" class="cat" data-cat="Matching sets" aria-pressed="false">Sets</button>
       <button type="button" class="cat" data-cat="Bags" aria-pressed="false">Bags</button>
+      <button type="button" class="cat" data-cat="Vendors" aria-pressed="false">Vendors</button>
     </nav>
     <div class="grid" id="grid"></div>
   </main>
@@ -403,6 +409,22 @@ function miniSizes(p) {
 function priceHtml(p) { return p.price !== null ? '<span class="price">' + (p.was ? '<s class="was">$' + p.was + '</s> ' : '') + '$' + p.price + '</span>' : '<span class="price"></span>'; }
 function photoHtml(p, big) { return '<img src="' + esc(big && p.full ? p.full : p.img) + '" alt="' + esc(p.name) + '">'; }
 
+/* Vendor lists: digital, no shipping, paid with their own Stripe links (not the bag). */
+var VENDORS = [
+  { name: "Clothes Vendor", short: "Clothes", price: 15, pay: "https://buy.stripe.com/fZu9AS533dDuav58nybQY1t" },
+  { name: "Bags Vendor", short: "Bags", price: 20, pay: "https://buy.stripe.com/dRm4gyeDDari6eP7jubQY1s" },
+  { name: "Shoes Vendor", short: "Shoes", price: 25, pay: "https://buy.stripe.com/bJe8wO3YZ1UMeLleLWbQY1r" }
+];
+function vendorHtml() {
+  return '<h2 class="group">Vendors</h2>' + VENDORS.map(function (v) {
+    return '<article class="card vendor"><div class="photo"><div class="vbig">' + esc(v.short) + '<span>Vendor</span></div></div>' +
+      '<div class="info"><h3 class="name">' + esc(v.name) + '</h3>' +
+      '<div class="row"><span class="price">$' + v.price + '</span></div>' +
+      '<p class="vnote">Digital. Sent to your email after you pay. No shipping.</p>' +
+      '<a class="buy" href="' + esc(v.pay) + '" target="_blank" rel="noopener noreferrer">Buy &middot; $' + v.price + '</a></div></article>';
+  }).join("");
+}
+
 var CAT_LABEL = { "Matching sets": "Sets" };
 function renderGrid(cat) {
   var lastCat = null, count = 0;
@@ -419,6 +441,7 @@ function renderGrid(cat) {
       '<button type="button" class="hit" data-i="' + i + '" aria-label="View ' + esc(p.name) + '"></button>' +
       '</article>';
   }).join("");
+  if (cat === "all" || cat === "Vendors") { html += vendorHtml(); count++; }
   if (!count) html = '<div class="empty-cat">' + esc(CAT_LABEL[cat] || cat) + ' coming soon<span>Follow @rudegirlz808 so you don\'t miss the drop.</span></div>';
   document.getElementById("grid").innerHTML = html;
 }
