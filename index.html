@@ -418,7 +418,9 @@ var VENDORS = [
   { name: "Shoes Vendor", short: "Shoes", price: 25, pay: "https://buy.stripe.com/bJe8wO3YZ1UMeLleLWbQY1r" }
 ];
 function vendorHtml() {
-  return '<h2 class="group">Vendors</h2>' + VENDORS.map(function (v) {
+  return '<h2 class="group">Vendors</h2>' +
+    '<p class="email-note">💌 <b>After you buy, you\'ll get an email</b> with your vendor info. Check your spam folder if you don\'t see it.</p>' +
+    VENDORS.map(function (v) {
     return '<article class="card vendor"><div class="photo"><div class="vbig">' + esc(v.short) + '<span>Vendor</span></div></div>' +
       '<div class="info"><h3 class="name">' + esc(v.name) + '</h3>' +
       '<div class="row"><span class="price">$' + v.price + '</span></div>' +
@@ -445,10 +447,7 @@ function renderGrid(cat) {
   }).join("");
   if (cat === "all" || cat === "Vendors") { html += vendorHtml(); count++; }
   if (!count) html = '<div class="empty-cat">' + esc(CAT_LABEL[cat] || cat) + ' coming soon<span>Follow @rudegirlz808 so you don\'t miss the drop.</span></div>';
-  var note = cat === "Vendors"
-    ? '<p class="email-note">💌 <b>After you buy, you\'ll get an email</b> with your vendor info. Check your spam folder if you don\'t see it.</p>'
-    : '<p class="email-note">💌 <b>After you buy, you\'ll get an email</b> with your receipt and order details. Check your spam folder if you don\'t see it.</p>';
-  document.getElementById("grid").innerHTML = note + html;
+  document.getElementById("grid").innerHTML = html;
 }
 renderGrid("all");
 
