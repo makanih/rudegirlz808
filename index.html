@@ -420,7 +420,7 @@ function vendorHtml() {
     return '<article class="card vendor"><div class="photo"><div class="vbig">' + esc(v.short) + '<span>Vendor</span></div></div>' +
       '<div class="info"><h3 class="name">' + esc(v.name) + '</h3>' +
       '<div class="row"><span class="price">$' + v.price + '</span></div>' +
-      '<p class="vnote">Digital. Sent to your email after you pay. No shipping.</p>' +
+      '<p class="vnote">Digital. You get the vendor info right after you pay. No shipping.</p>' +
       '<a class="buy" href="' + esc(v.pay) + '" target="_blank" rel="noopener noreferrer">Buy &middot; $' + v.price + '</a></div></article>';
   }).join("");
 }
