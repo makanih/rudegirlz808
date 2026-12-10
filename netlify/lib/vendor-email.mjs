@@ -15,6 +15,8 @@ export const VENDOR_LINKS = {
   plink_1UlEcaBKeJpHexfIDFPoJ2ce: { key: "VENDOR_CLOTHES", label: "Clothes Vendor" },
   plink_1UlEcZBKeJpHexfI2c2SYIfS: { key: "VENDOR_BAGS", label: "Bags Vendor" },
   plink_1UlEcZBKeJpHexfIMwYCPKsJ: { key: "VENDOR_SHOES", label: "Shoes Vendor" },
+  // $35 bundle: gets all three
+  plink_1UlGcfBKeJpHexfINPZMi43q: { keys: [["Clothes", "VENDOR_CLOTHES"], ["Bags", "VENDOR_BAGS"], ["Shoes", "VENDOR_SHOES"]], label: "Everything Vendor Bundle" },
 };
 
 // Minimal SMTP client for Gmail (port 465, TLS). No extra packages needed.
@@ -75,7 +77,9 @@ export async function sendVendorEmail(session) {
   if (!v) return false;
   const c = session.customer_details || {};
   const to = c.email;
-  const info = process.env[v.key];
+  const info = v.keys
+    ? v.keys.map(([name, k]) => process.env[k] ? `${name.toUpperCase()} VENDOR\n${process.env[k]}` : "").filter(Boolean).join("\n\n")
+    : process.env[v.key];
   const pass = (process.env.GMAIL_PASSKEY || process.env.GMAIL_PASSWORD || process.env.GMAIL_APP_PASSWORD || "").replace(/\s+/g, "");
   if (!to || !info || (!pass && !process.env.VENDOR_MAIL_URL)) {
     console.error("vendor email skipped:", { to: !!to, info: !!info, pass: !!pass });
@@ -90,7 +94,7 @@ Mahalo for buying the ${v.label} from RudeGirlz808 💚 Here's your vendor info:
 ${info}
 
 How to order:
-1. Text that number on WhatsApp.
+1. Text ${v.keys ? "each" : "that"} number on WhatsApp.
 2. Start your message with "Kani sent me".
 3. Tell them what you're looking for (and ask for pictures + prices).
 

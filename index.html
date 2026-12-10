@@ -227,7 +227,9 @@ a.buy:hover { filter: brightness(1.08); }
 .card.tall .photo img { object-fit: cover; object-position: 50% 50%; }
 .sheet-photo.tall { aspect-ratio: 4 / 7; width: min(100%, calc(52vh * 4 / 7)); }
 .sheet-photo.tall img { object-fit: cover; }
-.vendor .photo { aspect-ratio: 4 / 3; }
+.vendor .photo { aspect-ratio: 1122 / 1402; }
+.vendor .photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.vendor .vnote.vdeal { color: var(--green); font-weight: 700; }
 .vendor .vbig { font-family: var(--font-display); font-weight: 900; font-size: clamp(22px, 6vw, 34px); color: var(--green); letter-spacing: -0.02em; text-transform: uppercase; text-align: center; line-height: 1; }
 .vendor .vbig span { display: block; margin-top: 6px; font-size: 11px; letter-spacing: 0.16em; color: var(--card-muted); }
 .vendor .vnote { margin: 0; font-size: 12px; line-height: 1.4; color: var(--card-muted); }
@@ -413,17 +415,19 @@ function photoHtml(p, big) { return '<img src="' + esc(big && p.full ? p.full : 
 
 /* Vendor lists: digital, no shipping, paid with their own Stripe links (not the bag). */
 var VENDORS = [
-  { name: "Clothes Vendor", short: "Clothes", price: 15, pay: "https://buy.stripe.com/fZu9AS533dDuav58nybQY1t" },
-  { name: "Bags Vendor", short: "Bags", price: 20, pay: "https://buy.stripe.com/dRm4gyeDDari6eP7jubQY1s" },
-  { name: "Shoes Vendor", short: "Shoes", price: 25, pay: "https://buy.stripe.com/bJe8wO3YZ1UMeLleLWbQY1r" }
+  { name: "Everything Vendor Bundle", note: "Clothes + Bags + Shoes. Save $25!", img: "vendors/everything.jpg", price: 35, pay: "https://buy.stripe.com/cNi3cu6777f60UvbzKbQY1u" },
+  { name: "Clothes Vendor", img: "vendors/clothes.jpg", price: 15, pay: "https://buy.stripe.com/fZu9AS533dDuav58nybQY1t" },
+  { name: "Bags Vendor", img: "vendors/bags.jpg", price: 20, pay: "https://buy.stripe.com/dRm4gyeDDari6eP7jubQY1s" },
+  { name: "Shoes Vendor", img: "vendors/shoes.jpg", price: 25, pay: "https://buy.stripe.com/bJe8wO3YZ1UMeLleLWbQY1r" }
 ];
 function vendorHtml() {
   return '<h2 class="group">Vendors</h2>' +
     '<p class="email-note">💌 <b>After you buy, you\'ll get an email</b> with your vendor info. Check your spam folder if you don\'t see it.</p>' +
     VENDORS.map(function (v) {
-    return '<article class="card vendor"><div class="photo"><div class="vbig">' + esc(v.short) + '<span>Vendor</span></div></div>' +
+    return '<article class="card vendor"><div class="photo"><img src="' + esc(v.img) + '" alt="' + esc(v.name) + ' cover" loading="lazy"></div>' +
       '<div class="info"><h3 class="name">' + esc(v.name) + '</h3>' +
       '<div class="row"><span class="price">$' + v.price + '</span></div>' +
+      (v.note ? '<p class="vnote vdeal">' + esc(v.note) + '</p>' : '') +
       '<p class="vnote">Digital. You get the vendor info right after you pay. No shipping.</p>' +
       '<a class="buy" href="' + esc(v.pay) + '" target="_blank" rel="noopener noreferrer">Buy &middot; $' + v.price + '</a></div></article>';
   }).join("");

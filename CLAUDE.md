@@ -21,7 +21,8 @@ Owner: Makani. She runs the store from her phone. Keep replies short and plain.
 - "Black sparkly" = "Black Rhinestone" (always say rhinestone).
 - Preorders: $25 deposit, Tory Burch sandals only, tracked in the "TB Inventory" tab.
 
-## Vendor lists (Clothes $15, Bags $20, Shoes $25)
+## Vendor lists (Everything bundle $35, Clothes $15, Bags $20, Shoes $25)
+- Cover images are in `vendors/` (everything/clothes/bags/shoes.jpg). The bundle link (plink_1UlGcfBKeJpHexfINPZMi43q) emails all three vendors' info.
 - Shown in the "Vendors" section of index.html (`VENDORS`), each with its own Stripe payment link (no shipping, not in the bag).
 - After payment, `stripe-webhook.mjs` calls `netlify/lib/vendor-email.mjs`, which emails the buyer via Gmail SMTP from env `GMAIL_USER` (default rudegirlz808@gmail.com); Reply-To is always rudegirlz808@gmail.com. Backup: vendor info is also in each payment link's thank-you message.
 - Vendor info lives ONLY in Netlify env vars `VENDOR_CLOTHES`, `VENDOR_BAGS`, `VENDOR_SHOES` (repo is public). Preferred sender: Apps Script web app in rudegirlz808 Gmail — env `VENDOR_MAIL_URL` + `VENDOR_MAIL_SECRET` (script code not in repo). Fallback SMTP app password: `GMAIL_PASSKEY` (falls back to `GMAIL_PASSWORD`, `GMAIL_APP_PASSWORD`) (Makani sets it herself).
