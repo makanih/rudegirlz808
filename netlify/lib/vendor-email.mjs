@@ -87,7 +87,10 @@ Mahalo for buying the ${v.label} from RudeGirlz808 💚 Here's your vendor info:
 
 ${info}
 
-Tip: message them on WhatsApp and ask for pictures and prices before you order.
+How to order:
+1. Text that number on WhatsApp.
+2. Start your message with "Kani sent me".
+3. Tell them what you're looking for (and ask for pictures + prices).
 
 Questions? Just reply to this email.
 
