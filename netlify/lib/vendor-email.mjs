@@ -77,7 +77,7 @@ export async function sendVendorEmail(session) {
   const to = c.email;
   const info = process.env[v.key];
   const pass = (process.env.GMAIL_PASSKEY || process.env.GMAIL_PASSWORD || process.env.GMAIL_APP_PASSWORD || "").replace(/\s+/g, "");
-  if (!to || !info || !pass) {
+  if (!to || !info || (!pass && !process.env.VENDOR_MAIL_URL)) {
     console.error("vendor email skipped:", { to: !!to, info: !!info, pass: !!pass });
     return true;
   }
@@ -98,6 +98,21 @@ Questions? Just reply to this email.
 
 RudeGirlz808
 @rudegirlz808 on TikTok & Instagram`;
+  // Preferred: Apps Script web app in the shop's Gmail (no password needed)
+  if (process.env.VENDOR_MAIL_URL) {
+    try {
+      const r = await fetch(process.env.VENDOR_MAIL_URL, {
+        method: "POST",
+        headers: { "content-type": "text/plain" },
+        body: JSON.stringify({ secret: process.env.VENDOR_MAIL_SECRET, to, subject: `Your ${v.label} info 💚`, text }),
+        redirect: "follow",
+      });
+      const out = (await r.text()).slice(0, 200);
+      if (/^SENT/.test(out)) console.log("vendor email sent:", v.label, to);
+      else console.error("vendor email failed:", r.status, out);
+    } catch (e) { console.error("vendor email failed:", e.message); }
+    return true;
+  }
   try {
     await smtpSend({ user: fromAddr(), pass, to, subject: `Your ${v.label} info 💚`, text });
     console.log("vendor email sent:", v.label, to);
