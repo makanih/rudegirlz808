@@ -21,6 +21,7 @@ const NAMES = {
   "black-rhinestone-slide-sandal": "Black Rhinestone Slide Sandal",
   "brown-ines-slide-sandal": "Brown Ines Slide Sandal",
   "black-slide-sandal": "Black Slide Sandal",
+  "pink-tan-eleanor-slide-sandal": "Pink & Tan Eleanor Slide Sandal",
   "leopard-set": "Leopard Set",
   "baby-pink-biker-set": "Baby Pink Biker Set",
   "peach-set": "Peach Set",
