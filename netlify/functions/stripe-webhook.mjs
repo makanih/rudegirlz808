@@ -17,6 +17,7 @@ const NAMES = {
   "pink-miller-sandal": "Pink Miller Sandal",
   "black-rhinestone-miller-sandal": "Black Rhinestone Miller Sandal",
   "black-patent-miller-sandal": "Black Patent Miller Sandal",
+  "white-patent-miller-sandal": "White Patent Miller Sandal",
   "black-rhinestone-slide-sandal": "Black Rhinestone Slide Sandal",
   "brown-ines-slide-sandal": "Brown Ines Slide Sandal",
   "black-slide-sandal": "Black Slide Sandal",
