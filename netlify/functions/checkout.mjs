@@ -17,6 +17,7 @@ const CATALOG = {
   "brown-ines-slide-sandal":        { name: "Brown Ines Slide Sandal",       cents: 9000 },
   "black-slide-sandal":             { name: "Black Slide Sandal",            cents: 9000 },
   "pink-tan-eleanor-slide-sandal":  { name: "Pink & Tan Eleanor Slide Sandal", cents: 9000 },
+  "coach-signature-slide-sandal":   { name: "Coach Signature Slide Sandal", cents: 9000 },
   "leopard-set":                    { name: "Leopard Set",                   cents: 8000 },
   "baby-pink-biker-set":            { name: "Baby Pink Biker Set",           cents: 8000 },
   "peach-set":                      { name: "Peach Set",                     cents: 8000 },
