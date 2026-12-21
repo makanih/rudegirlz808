@@ -130,7 +130,9 @@ export default async (req) => {
   const data = await r.json();
   if (!r.ok || !data.url) {
     console.error("Stripe error", data && data.error);
-    return json({ error: "Checkout couldn't start. Please try again." }, 502);
+    const e = (data && data.error) || {};
+    // "reason" helps fix setup problems; Stripe already hides most of the key in its messages.
+    return json({ error: "Checkout couldn't start. Please try again.", reason: [e.type, e.code, String(e.message || "").replace(/(sk|rk|mk)_[A-Za-z0-9_]{6,}/g, "[key]").slice(0, 300)].filter(Boolean).join(" | ") }, 502);
   }
   return json({ url: data.url });
 };
