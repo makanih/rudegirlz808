@@ -13,6 +13,7 @@ Owner: Makani. She runs the store from her phone. Keep replies short and plain.
 ## Buy one, get one half off sale (2026-12-23 through Christmas Day)
 - Ends by itself at `BOGO_ENDS` in `checkout.mjs` (midnight Hawaii time, Dec 26). That one date controls the discount, the banner and the bag text.
 - The cheapest half of the bag (rounded down) is 50% off. Bag only: not single-item Stripe links, preorders or vendor lists. `bogoOff()` in index.html must match `halfOffIndexes()`.
+- The Christmas look (lights, snow, Santa hat, candy cane border) is `body.xmas` in index.html; it goes on and off with the sale.
 
 ## Stock updates (sold, restocked, sold out)
 - Change **Qty** in the Stock tab. That's it – the site reads it on every page load. Qty > 0 = available, 0/blank = sold out.

@@ -290,6 +290,25 @@ footer b { color: var(--black); font-family: var(--font-display); font-weight: 9
 .sale-banner span { display: block; margin-top: 6px; font-size: 14px; line-height: 1.4; }
 .totals .off { color: #ff9ccb; font-weight: 600; }
 
+/* Christmas look: turns on with the sale (body.xmas) and comes off when it ends */
+.xmas-only { display: none; }
+.xmas .xmas-only { display: block; }
+.lights { position: relative; height: 50px; margin-top: 6px; }
+.lights::before, .lights::after { content: ""; position: absolute; inset: 0; background-repeat: repeat-x; background-position: center top; }
+.lights::before { background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22240%22%20height%3D%2250%22%3E%3Cpath%20d%3D%22M0%206Q60%2040%20120%206T240%206%22%20fill%3D%22none%22/%3E%3Cpath%20d%3D%22M0%206Q60%2040%20120%206Q180%2040%20240%206%22%20fill%3D%22none%22%20stroke%3D%22%230a0b08%22%20stroke-width%3D%222.5%22/%3E%3Crect%20x%3D%2217%22%20y%3D%2214%22%20width%3D%226%22%20height%3D%226%22%20fill%3D%22%230a0b08%22/%3E%3Cpath%20d%3D%22M20%2019c7%204%207%2012%200%2018c-7%20-6%20-7%20-14%200%20-18z%22%20fill%3D%22%23e3122d%22%20stroke%3D%22%230a0b08%22%20stroke-width%3D%221.5%22/%3E%3Crect%20x%3D%2297%22%20y%3D%2214%22%20width%3D%226%22%20height%3D%226%22%20fill%3D%22%230a0b08%22/%3E%3Cpath%20d%3D%22M100%2019c7%204%207%2012%200%2018c-7%20-6%20-7%20-14%200%20-18z%22%20fill%3D%22%23ffffff%22%20stroke%3D%22%230a0b08%22%20stroke-width%3D%221.5%22/%3E%3Crect%20x%3D%22177%22%20y%3D%2222%22%20width%3D%226%22%20height%3D%226%22%20fill%3D%22%230a0b08%22/%3E%3Cpath%20d%3D%22M180%2027c7%204%207%2012%200%2018c-7%20-6%20-7%20-14%200%20-18z%22%20fill%3D%22%23ff4fa3%22%20stroke%3D%22%230a0b08%22%20stroke-width%3D%221.5%22/%3E%3C/svg%3E"); }
+.lights::after { background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22240%22%20height%3D%2250%22%3E%3Crect%20x%3D%2257%22%20y%3D%2222%22%20width%3D%226%22%20height%3D%226%22%20fill%3D%22%230a0b08%22/%3E%3Cpath%20d%3D%22M60%2027c7%204%207%2012%200%2018c-7%20-6%20-7%20-14%200%20-18z%22%20fill%3D%22%23ff4fa3%22%20stroke%3D%22%230a0b08%22%20stroke-width%3D%221.5%22/%3E%3Crect%20x%3D%22137%22%20y%3D%2214%22%20width%3D%226%22%20height%3D%226%22%20fill%3D%22%230a0b08%22/%3E%3Cpath%20d%3D%22M140%2019c7%204%207%2012%200%2018c-7%20-6%20-7%20-14%200%20-18z%22%20fill%3D%22%23e3122d%22%20stroke%3D%22%230a0b08%22%20stroke-width%3D%221.5%22/%3E%3Crect%20x%3D%22217%22%20y%3D%2214%22%20width%3D%226%22%20height%3D%226%22%20fill%3D%22%230a0b08%22/%3E%3Cpath%20d%3D%22M220%2019c7%204%207%2012%200%2018c-7%20-6%20-7%20-14%200%20-18z%22%20fill%3D%22%23ffffff%22%20stroke%3D%22%230a0b08%22%20stroke-width%3D%221.5%22/%3E%3C/svg%3E"); animation: twinkle 1.6s ease-in-out infinite alternate; }
+@keyframes twinkle { from { opacity: 1; } to { opacity: .45; } }
+.xmas .sale-banner { margin-top: 4px; border: 12px solid; border-image: repeating-linear-gradient(45deg, #e3122d 0 12px, #fff 12px 24px) 12; }
+.sale-banner .merry { font-family: "Caveat Brush", "Caveat", cursive; font-size: clamp(30px, 9vw, 52px); line-height: 1; color: #fff; }
+.xmas .intro { padding-top: 32px; }
+.logo-wrap { position: relative; }
+.santa { position: absolute; width: 62%; left: 19%; bottom: 74%; pointer-events: none; }
+.xmas header { padding-top: 40px; }
+.snow { position: fixed; inset: 0; z-index: 30; overflow: hidden; pointer-events: none; }
+.snow i { position: absolute; top: -20px; border-radius: 50%; background: #fff; box-shadow: 0 0 3px rgba(10,11,8,.35); animation: fall linear infinite; }
+@keyframes fall { to { transform: translate3d(30px, 110vh, 0); } }
+@media (prefers-reduced-motion: reduce) { .snow { display: none !important; } .lights::after { animation: none; } }
+
 /* Shopping bag */
 .bag-fab {
   position: fixed; z-index: 40; right: max(16px, env(safe-area-inset-right, 0px)); bottom: max(16px, env(safe-area-inset-bottom, 0px));
@@ -331,10 +350,12 @@ button.buy:hover { filter: brightness(1.08); }
 <div class="wrap">
   <header>
     <p class="mark">RudeGirlz808</p>
-    <img class="logo" src="logo.png" alt="RudeGirlz808 logo">
+    <div class="logo-wrap"><svg class="santa xmas-only" viewBox="0 0 100 62" aria-hidden="true"><path d="M14 50C20 22 42 4 64 8C80 11 90 24 91 40L80 38C77 32 74 30 71 30C76 38 78 44 80 50Z" fill="#e3122d" stroke="#0a0b08" stroke-width="3" stroke-linejoin="round"/><circle cx="88" cy="43" r="8" fill="#fff" stroke="#0a0b08" stroke-width="3"/><rect x="6" y="44" width="80" height="15" rx="7.5" fill="#fff" stroke="#0a0b08" stroke-width="3"/></svg><img class="logo" src="logo.png" alt="RudeGirlz808 logo"></div>
   </header>
 
+  <div class="lights xmas-only" aria-hidden="true"></div>
   <section class="sale-banner" id="saleBanner" hidden aria-label="Sale">
+    <b class="merry xmas-only">Christmas</b>
     <b class="big-sale">SALE!</b>
     <b>Buy one, get one half off</b>
     <span>Mix &amp; match sandals, sets and bags. Add 2 to your bag and the lower priced one is 50% off. Ends Christmas night. Preorders and vendor lists not included.</span>
@@ -361,6 +382,8 @@ button.buy:hover { filter: brightness(1.08); }
     <span class="social">Follow @rudegirlz808 <a href="https://www.tiktok.com/@rudegirlz808" target="_blank" rel="noopener noreferrer">TikTok</a> <a href="https://www.instagram.com/rudegirlz808/" target="_blank" rel="noopener noreferrer">Instagram</a></span>
   </footer>
 </div>
+
+<div class="snow xmas-only" id="snow" aria-hidden="true"></div>
 
 <button type="button" class="bag-fab" id="bagFab" hidden aria-label="Open your bag"><span>Bag</span><span class="count" id="bagCount">0</span></button>
 
@@ -660,7 +683,7 @@ function addToBag(p, size) {
 function money(n) { return "$" + (Math.round(n * 100) / 100).toFixed(2).replace(/\.00$/, ""); }
 /* Same math as checkout.mjs: the cheapest half of the bag (rounded down) is 50% off */
 function bogoOff() {
-  if (BOGO && Date.now() >= BOGO_ENDS) { BOGO = false; document.getElementById("saleBanner").hidden = true; }
+  if (BOGO && Date.now() >= BOGO_ENDS) { BOGO = false; document.getElementById("saleBanner").hidden = true; document.body.classList.remove("xmas"); }
   if (!BOGO) return 0;
   return bag.map(function (b) { return Math.round(findProduct(b.id).price * 100); })
     .sort(function (a, b) { return a - b; }).slice(0, Math.floor(bag.length / 2))
@@ -691,6 +714,15 @@ function bagHtml(msg) {
     '<button type="button" class="buy ghost" data-closebag>Keep shopping</button>' +
     '<p class="fine">Tax is added at checkout. You pay securely on Stripe.</p>';
 }
+/* Snow for the Christmas look */
+(function () {
+  var h = "";
+  for (var i = 0; i < 22; i++) {
+    var z = 4 + (i * 7) % 6, d = 9 + (i * 5) % 9;
+    h += '<i style="left:' + (i * 37) % 100 + '%;width:' + z + 'px;height:' + z + 'px;animation-duration:' + d + 's;animation-delay:-' + (i * 3.7) % d + 's"></i>';
+  }
+  document.getElementById("snow").innerHTML = h;
+})();
 var bagLastFocus = null;
 function openBag(msg) {
   bagLastFocus = document.activeElement;
@@ -739,7 +771,7 @@ bagWrap.addEventListener("click", function (e) {
 updateFab();
 fetch("/api/checkout", { cache: "no-store" })
   .then(function (r) { return r.ok ? r.json() : {}; })
-  .then(function (d) { if (d && d.ready) { CART_READY = true; BOGO = !!d.bogo; BOGO_ENDS = d.bogoEnds || 0; document.getElementById("saleBanner").hidden = !BOGO; updateFab(); if (/[?&]bag=open/.test(START_Q) && bag.length) openBag(); } })
+  .then(function (d) { if (d && d.ready) { CART_READY = true; BOGO = !!d.bogo; BOGO_ENDS = d.bogoEnds || 0; document.getElementById("saleBanner").hidden = !BOGO; document.body.classList.toggle("xmas", BOGO); updateFab(); if (/[?&]bag=open/.test(START_Q) && bag.length) openBag(); } })
   .catch(function () {});
 (function () {
   var q = window.location.search;
