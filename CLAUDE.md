@@ -10,6 +10,10 @@ Owner: Makani. She runs the store from her phone. Keep replies short and plain.
 - `netlify/functions/stripe-webhook.mjs` – `/api/stripe-webhook`. Stripe calls it after every paid checkout; it sends the items to an Apps Script web app in the sheet (env `SHEET_SCRIPT_URL` + `SHEET_SCRIPT_SECRET`), which lowers Qty in the Stock tab and logs every order/preorder in a "Web Orders" tab. Preorders ($25) are logged only, not taken off Stock. The Apps Script code is NOT in this repo (repo is public; it holds the secret).
 - `checkout.mjs` also checks the Stock tab before checkout and refuses sold-out sizes (lets the sale through if the sheet can't be read).
 
+## Buy one, get one half off sale (2026-12-23 through Christmas Day)
+- Ends by itself at `BOGO_ENDS` in `checkout.mjs` (midnight Hawaii time, Dec 26). That one date controls the discount, the banner and the bag text.
+- The cheapest half of the bag (rounded down) is 50% off. Bag only: not single-item Stripe links, preorders or vendor lists. `bogoOff()` in index.html must match `halfOffIndexes()`.
+
 ## Stock updates (sold, restocked, sold out)
 - Change **Qty** in the Stock tab. That's it – the site reads it on every page load. Qty > 0 = available, 0/blank = sold out.
 - Sheet item names must match site names (`&`/"and" ignored). Sizes must match the product's `allSizes` (sets: XS/S/M/L; sandals: numbers; bags: "One size").

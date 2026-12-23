@@ -283,6 +283,12 @@ footer {
 footer b { color: var(--black); font-family: var(--font-display); font-weight: 900; }
 @media (prefers-reduced-motion: reduce) { .card { transition: none; } .card:hover, .card:focus-within { transform: none; } }
 
+/* Sale banner */
+.sale-banner { margin-top: 18px; padding: 16px; background: var(--black); color: var(--card-ink); text-align: center; }
+.sale-banner b { display: block; font-family: var(--font-display); font-weight: 900; font-size: clamp(19px, 5.6vw, 32px); line-height: 1.2; text-transform: uppercase; color: var(--green); text-wrap: balance; }
+.sale-banner span { display: block; margin-top: 6px; font-size: 14px; line-height: 1.4; }
+.totals .off { color: #ff9ccb; font-weight: 600; }
+
 /* Shopping bag */
 .bag-fab {
   position: fixed; z-index: 40; right: max(16px, env(safe-area-inset-right, 0px)); bottom: max(16px, env(safe-area-inset-bottom, 0px));
@@ -326,6 +332,11 @@ button.buy:hover { filter: brightness(1.08); }
     <p class="mark">RudeGirlz808</p>
     <img class="logo" src="logo.png" alt="RudeGirlz808 logo">
   </header>
+
+  <section class="sale-banner" id="saleBanner" hidden aria-label="Sale">
+    <b>Buy one, get one half off</b>
+    <span>Mix &amp; match sandals, sets and bags. Add 2 to your bag and the lower priced one is 50% off. Ends Christmas night. Preorders and vendor lists not included.</span>
+  </section>
 
   <section class="intro">
     <h1 aria-label="Cute. Rude. Luxe."><span class="t" aria-hidden="true">Cute. Rude.</span> <em><span class="t" aria-hidden="true">Luxe.</span></em></h1>
@@ -522,7 +533,7 @@ function openSheet(i) {
     (p.desc ? '<p class="desc">' + esc(p.desc) + '</p>' : '') +
     '<p class="label">Size</p>' + (all.length ? '<div class="sizes">' + sizes + '</div>' : '<p class="note">Sizes coming soon.</p>') +
     '<div id="buySlot">' + buyHtml(p) + '</div>' +
-    (p.pay ? '<p class="fine">' + (CART_READY ? 'Add a few things &mdash; you only pay shipping once.' : 'You pay securely on Stripe.') + '</p>' : '');
+    (p.pay ? '<p class="fine">' + (CART_READY ? (BOGO ? 'Buy one, get one half off. Add 2 to your bag!' : 'Add a few things &mdash; you only pay shipping once.') : 'You pay securely on Stripe.') + '</p>' : '');
   wrap.hidden = false;
   document.body.style.overflow = "hidden";
   sheet.querySelector(".x").focus();
@@ -623,6 +634,7 @@ if (STOCK_CSV_URL) {
 /* ---------- Shopping bag: add several items, pay shipping once ---------- */
 var START_Q = window.location.search;
 var CART_READY = false; /* turns on by itself once checkout is set up in Netlify */
+var BOGO = false, BOGO_ENDS = 0; /* sale end date lives in netlify/functions/checkout.mjs (BOGO_ENDS) */
 var SHIPPING = 10.99;
 var BAG_KEY = "rg808_bag";
 var bag = [];
@@ -644,6 +656,14 @@ function addToBag(p, size) {
   saveBag();
 }
 function money(n) { return "$" + (Math.round(n * 100) / 100).toFixed(2).replace(/\.00$/, ""); }
+/* Same math as checkout.mjs: the cheapest half of the bag (rounded down) is 50% off */
+function bogoOff() {
+  if (BOGO && Date.now() >= BOGO_ENDS) { BOGO = false; document.getElementById("saleBanner").hidden = true; }
+  if (!BOGO) return 0;
+  return bag.map(function (b) { return Math.round(findProduct(b.id).price * 100); })
+    .sort(function (a, b) { return a - b; }).slice(0, Math.floor(bag.length / 2))
+    .reduce(function (t, c) { return t + c - Math.round(c / 2); }, 0) / 100;
+}
 function bagHtml(msg) {
   var top = '<div class="sheet-top"><span class="sheet-brand">Your bag</span><button type="button" class="x" data-closebag>Close</button></div>';
   if (!bag.length) return top + '<h2 class="sheet-name" id="bagTitle">Your bag is empty</h2><button type="button" class="buy" data-closebag>Shop now</button>';
@@ -655,13 +675,16 @@ function bagHtml(msg) {
       (String(b.size).toLowerCase() === "one size" ? "" : "Size " + esc(b.size) + " &middot; ") + '$' + p.price + '</span></div>' +
       '<button type="button" class="rm" data-rm="' + i + '" aria-label="Remove ' + esc(p.name) + '">Remove</button></li>';
   }).join("");
+  var off = bogoOff(), total = sub - off + SHIPPING;
   return top + '<h2 class="sheet-name" id="bagTitle">' + bag.length + (bag.length === 1 ? ' item' : ' items') + '</h2>' +
     '<ul class="bag-list">' + list + '</ul>' +
     '<div class="totals"><div><span>Subtotal</span><span>' + money(sub) + '</span></div>' +
+    (off ? '<div class="off"><span>Buy one, get one half off</span><span>-' + money(off) + '</span></div>' : '') +
     '<div><span>Shipping (whole order)</span><span>' + money(SHIPPING) + '</span></div>' +
-    '<div class="big"><span>Total</span><span>' + money(sub + SHIPPING) + '</span></div></div>' +
+    '<div class="big"><span>Total</span><span>' + money(total) + '</span></div></div>' +
+    (BOGO && bag.length % 2 ? '<p class="ship-note">Add 1 more item to get ' + (bag.length > 1 ? 'another' : 'one') + ' half off</p>' : '') +
     (bag.length > 1 ? '<p class="ship-note">One shipping fee for everything 💕</p>' : '') +
-    '<button type="button" class="buy" data-checkout>Checkout &middot; ' + money(sub + SHIPPING) + '</button>' +
+    '<button type="button" class="buy" data-checkout>Checkout &middot; ' + money(total) + '</button>' +
     (msg ? '<p class="buy-msg">' + esc(msg) + '</p>' : '') +
     '<button type="button" class="buy ghost" data-closebag>Keep shopping</button>' +
     '<p class="fine">Tax is added at checkout. You pay securely on Stripe.</p>';
@@ -714,7 +737,7 @@ bagWrap.addEventListener("click", function (e) {
 updateFab();
 fetch("/api/checkout", { cache: "no-store" })
   .then(function (r) { return r.ok ? r.json() : {}; })
-  .then(function (d) { if (d && d.ready) { CART_READY = true; updateFab(); if (/[?&]bag=open/.test(START_Q) && bag.length) openBag(); } })
+  .then(function (d) { if (d && d.ready) { CART_READY = true; BOGO = !!d.bogo; BOGO_ENDS = d.bogoEnds || 0; document.getElementById("saleBanner").hidden = !BOGO; updateFab(); if (/[?&]bag=open/.test(START_Q) && bag.length) openBag(); } })
   .catch(function () {});
 (function () {
   var q = window.location.search;

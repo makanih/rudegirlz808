@@ -31,6 +31,19 @@ const CATALOG = {
   "coach-signature-tote":           { name: "Coach Signature Tote",          cents: 7500 },
 };
 
+// SALE: buy one, get one half off. Turns itself off at this time (midnight Hawaii time
+// after Christmas Day), along with the site's banner and bag discount.
+// To end it early, set this to a past date. To extend it, change the date (and the banner text).
+// Half of the items in the bag (rounded down), the cheapest ones, are 50% off.
+const BOGO_ENDS = Date.parse("2026-12-26T00:00:00-10:00");
+const bogoOn = () => Date.now() < BOGO_ENDS;
+function halfOffIndexes(items) {
+  if (!bogoOn()) return new Set();
+  return new Set(items.map((it, i) => ({ i, cents: (CATALOG[it && it.id] || {}).cents || 0 }))
+    .sort((a, b) => a.cents - b.cents || b.i - a.i)
+    .slice(0, Math.floor(items.length / 2)).map((x) => x.i));
+}
+
 // The same $10.99 flat shipping rate your payment links use — charged once per order.
 const SHIPPING_RATE = "shr_1Ubar3BKeJpHexfIpVEY6kt0";
 const SITE = "https://rudegirlz808.com";
@@ -76,7 +89,7 @@ const json = (body, status = 200) =>
 export default async (req) => {
   const key = process.env.STRIPE_SECRET_KEY;
   // The site asks this first: the bag only turns on once the Stripe key is set.
-  if (req.method === "GET") return json({ ready: !!key });
+  if (req.method === "GET") return json({ ready: !!key, bogo: bogoOn(), bogoEnds: BOGO_ENDS });
   if (req.method !== "POST") return json({ error: "Use POST" }, 405);
   if (!key) return json({ error: "not_configured" }, 503);
 
@@ -88,6 +101,7 @@ export default async (req) => {
   const summary = [];
   const stock = await loadStock(); // if the sheet can't be read, don't block the sale
   const wanted = {};
+  const halfOff = halfOffIndexes(items);
   let n = 0;
   for (const it of items) {
     const p = CATALOG[it && it.id];
@@ -102,9 +116,10 @@ export default async (req) => {
     }
     const label = size.toLowerCase() === "one size" ? p.name : `${p.name} — Size ${size}`;
     form.append(`line_items[${n}][price_data][currency]`, "usd");
-    form.append(`line_items[${n}][price_data][unit_amount]`, String(p.cents));
+    form.append(`line_items[${n}][price_data][unit_amount]`, String(halfOff.has(n) ? Math.round(p.cents / 2) : p.cents));
     form.append(`line_items[${n}][price_data][tax_behavior]`, "exclusive");
     form.append(`line_items[${n}][price_data][product_data][name]`, label);
+    if (halfOff.has(n)) form.append(`line_items[${n}][price_data][product_data][description]`, "Buy one, get one half off: 50% off this item");
     form.append(`line_items[${n}][quantity]`, "1");
     summary.push(`${it.id}_size-${size.replace(/[^A-Za-z0-9]/g, "-")}`);
     n++;
