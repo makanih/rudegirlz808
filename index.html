@@ -708,7 +708,6 @@ function bagHtml(msg) {
     '<div><span>Shipping (whole order)</span><span>' + money(SHIPPING) + '</span></div>' +
     '<div class="big"><span>Total</span><span>' + money(total) + '</span></div></div>' +
     (BOGO && bag.length % 2 ? '<p class="ship-note">Add 1 more item to get ' + (bag.length > 1 ? 'another' : 'one') + ' half off</p>' : '') +
-    (bag.length > 1 ? '<p class="ship-note">One shipping fee for everything 💕</p>' : '') +
     '<button type="button" class="buy" data-checkout>Checkout &middot; ' + money(total) + '</button>' +
     (msg ? '<p class="buy-msg">' + esc(msg) + '</p>' : '') +
     '<button type="button" class="buy ghost" data-closebag>Keep shopping</button>' +
